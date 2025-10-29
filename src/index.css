@@ -1,0 +1,285 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&display=swap');
+
+* {
+  font-family: 'Nunito', sans-serif;
+}
+
+body {
+  @apply bg-gradient-to-br from-pink-100 via-purple-100 to-blue-100 min-h-screen;
+  margin: 0;
+  padding: 0;
+}
+
+@layer utilities {
+  .text-shadow {
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+  }
+  
+  .card-shadow {
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+  }
+  
+  .hover-lift {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  .hover-lift:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+  }
+}
+
+.animate-bounce-slow {
+  animation: bounce 3s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+.animate-wiggle {
+  animation: wiggle 1s ease-in-out infinite;
+}
+
+@keyframes wiggle {
+  0%, 100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+
+/* Accesibilidad */
+.focus-visible:focus {
+  @apply outline-4 outline-offset-4 outline-purple-500;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  @apply outline-4 outline-offset-2 outline-purple-600 ring-4 ring-purple-300;
+}
+
+/* Alto contraste para accesibilidad */
+@media (prefers-contrast: high) {
+  body {
+    @apply bg-white text-black;
+  }
+  
+  .card-shadow {
+    border: 3px solid #000;
+  }
+}
+
+/* Reducir movimiento para usuarios sensibles */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+/* ========================================
+   ESTILOS DE ACCESIBILIDAD - FASE 5
+   ======================================== */
+
+/* Alto contraste */
+.high-contrast {
+  filter: contrast(1.3) saturate(1.4);
+}
+
+.high-contrast button,
+.high-contrast .bg-white,
+.high-contrast .card {
+  border: 3px solid #000 !important;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3) !important;
+}
+
+.high-contrast h1,
+.high-contrast h2,
+.high-contrast h3,
+.high-contrast p,
+.high-contrast span {
+  font-weight: 700 !important;
+  text-shadow: 0 0 3px rgba(0, 0, 0, 0.5);
+}
+
+.high-contrast .text-gray-600,
+.high-contrast .text-gray-700 {
+  color: #000 !important;
+}
+
+/* Texto grande */
+.large-text {
+  font-size: 125% !important;
+}
+
+.large-text h1 {
+  font-size: 4rem !important;
+}
+
+.large-text h2 {
+  font-size: 3rem !important;
+}
+
+.large-text h3 {
+  font-size: 2.5rem !important;
+}
+
+.large-text p,
+.large-text button,
+.large-text input,
+.large-text label {
+  font-size: 1.75rem !important;
+}
+
+.large-text .text-sm {
+  font-size: 1.5rem !important;
+}
+
+.large-text .text-xs {
+  font-size: 1.25rem !important;
+}
+
+.large-text .text-lg {
+  font-size: 2rem !important;
+}
+
+.large-text .text-xl {
+  font-size: 2.5rem !important;
+}
+
+/* Reducir animaciones para usuarios sensibles */
+.reduced-motion *,
+.reduced-motion *::before,
+.reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Foco visible mejorado para navegación por teclado */
+.high-contrast *:focus-visible,
+.high-contrast button:focus-visible,
+.high-contrast a:focus-visible,
+.high-contrast input:focus-visible {
+  outline: 5px solid #0066FF !important;
+  outline-offset: 5px !important;
+  box-shadow: 0 0 0 8px rgba(0, 102, 255, 0.3) !important;
+}
+
+/* Mejoras generales de accesibilidad */
+*:focus-visible {
+  outline: 3px solid #A855F7 !important;
+  outline-offset: 3px !important;
+}
+
+/* Clase para contenido solo visible para lectores de pantalla */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Subtítulos visuales flotantes */
+.visual-caption {
+  position: fixed;
+  bottom: 120px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.95);
+  color: white;
+  padding: 1.5rem 2.5rem;
+  border-radius: 1.5rem;
+  font-size: 1.75rem;
+  font-weight: bold;
+  z-index: 100;
+  max-width: 90%;
+  text-align: center;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+/* Animación del botón de micrófono */
+@keyframes pulse-mic {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.8;
+  }
+}
+
+.mic-listening {
+  animation: pulse-mic 1.5s ease-in-out infinite;
+}
+
+/* Mejoras para botones en modo accesible */
+.large-text button {
+  min-height: 4rem !important;
+  min-width: 8rem !important;
+  padding: 1.5rem 2rem !important;
+}
+
+/* Espaciado aumentado para mejor legibilidad */
+.large-text * {
+  line-height: 1.8 !important;
+  letter-spacing: 0.02em !important;
+}
+
+/* Alto contraste para inputs */
+.high-contrast input,
+.high-contrast textarea,
+.high-contrast select {
+  border: 3px solid #000 !important;
+  background: #fff !important;
+  color: #000 !important;
+}
+
+.high-contrast input::placeholder {
+  color: #666 !important;
+  font-weight: 600 !important;
+}
+
+/* Indicador visual de elemento activo */
+.high-contrast button:active,
+.high-contrast button:hover {
+  background: #FFD700 !important;
+  color: #000 !important;
+  transform: scale(1.05);
+}
